@@ -47,11 +47,9 @@ module.public = {
     ---   - opts.bufnr (number):        will use this bufnr to search nodes from
     ---@return table
     get = function(type, opts)
-        vim.validate("type", type,
-                function(t)
-                    return vim.tbl_contains({ "projects", "tasks" }, t)
-                end,
-                "projects|tasks")
+        vim.validate("type", type, function(t)
+            return vim.tbl_contains({ "projects", "tasks" }, t)
+        end, "projects|tasks")
         vim.validate("opts", opts, "table", true)
 
         opts = opts or {}
@@ -107,13 +105,11 @@ module.public = {
     ---@param type string #Either project|task
     ---@return table #A table of type { node, bufnr }
     get_at_cursor = function(type)
-        vim.validate("type", type,
-                function(t)
-                    return vim.tbl_contains({ "project", "task" }, t)
-                end,
-                "project|task")
+        vim.validate("type", type, function(t)
+            return vim.tbl_contains({ "project", "task" }, t)
+        end, "project|task")
 
-        local ts_utils = module.required["core.integrations.treesitter"].get_ts_utils()
+        -- local ts_utils = module.required["core.integrations.treesitter"].get_ts_utils()
 
         -- NOTE: copied part from https://github.com/nvim-treesitter/nvim-treesitter/blob/fa2a6b68aaa6df0187b5bbebe6cbadc120d4a65a/lua/nvim-treesitter/ts_utils.lua#L124
         local cursor = vim.api.nvim_win_get_cursor(0)
@@ -128,7 +124,10 @@ module.public = {
             return
         end
 
-        local root = ts_utils.get_root_for_position(cursor_range[1], cursor_range[2], root_lang_tree)
+        -- local root = ts_utils.get_root_for_position(cursor_range[1], cursor_range[2], root_lang_tree)
+        local trees = root_lang_tree:parse()
+        local tree = trees and trees[1]
+        local root = tree and tree:root()
 
         if not root then
             return
@@ -158,11 +157,9 @@ module.public = {
     ---@return core.gtd.queries.project|core.gtd.queries.task
     add_metadata = function(nodes, type, opts)
         vim.validate("nodes", nodes, "table")
-        vim.validate("type", type,
-                function(t)
-                    return vim.tbl_contains({ "project", "task" }, t)
-                end,
-                "project|task")
+        vim.validate("type", type, function(t)
+            return vim.tbl_contains({ "project", "task" }, t)
+        end, "project|task")
         vim.validate("opts", opts, "table", true)
 
         local res = {}
@@ -245,11 +242,9 @@ module.public = {
     ---@param nodes core.gtd.queries.project|core.gtd.queries.task
     ---@return table
     sort_by = function(sorter, nodes)
-        vim.validate("sorter", sorter,
-                function(s)
-                    return vim.tbl_contains({ "waiting.for", "contexts", "project_uuid", "area_of_focus", "state" }, s)
-                end,
-                "waiting.for|contexts|project_uuid|area_of_focus|state")
+        vim.validate("sorter", sorter, function(s)
+            return vim.tbl_contains({ "waiting.for", "contexts", "project_uuid", "area_of_focus", "state" }, s)
+        end, "waiting.for|contexts|project_uuid|area_of_focus|state")
         vim.validate("tasks", nodes, "table")
 
         local res = {}
@@ -293,17 +288,13 @@ module.public = {
             allowed_string = allowed_string .. "|" .. _tag_name
         end
 
-        vim.validate("tag_name", tag_name,
-                function(t)
-                    return vim.tbl_contains(allowed_tag_names, t)
-                end,
-                allowed_string)
+        vim.validate("tag_name", tag_name, function(t)
+            return vim.tbl_contains(allowed_tag_names, t)
+        end, allowed_string)
         vim.validate("node", node, "table")
-        vim.validate("type", type,
-                function(t)
-                    return vim.tbl_contains({ "project", "task" }, t)
-                end,
-                "task|project")
+        vim.validate("type", type, function(t)
+            return vim.tbl_contains({ "project", "task" }, t)
+        end, "task|project")
         vim.validate("opts", opts, "table", true)
 
         opts = opts or {}
@@ -400,11 +391,9 @@ module.private = {
     ---@return string
     get_content = function(node, type, opts)
         vim.validate("node", node, "table")
-        vim.validate("type", type,
-                function(t)
-                    return vim.tbl_contains({ "project", "task" }, t)
-                end,
-                "project|task")
+        vim.validate("type", type, function(t)
+            return vim.tbl_contains({ "project", "task" }, t)
+        end, "project|task")
         vim.validate("opts", opts, "table", true)
 
         opts = opts or {}

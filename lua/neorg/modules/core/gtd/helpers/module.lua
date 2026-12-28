@@ -170,7 +170,7 @@ module.private = {
     ---@param el any
     ---@return table
     remove_from_table = function(t, el)
-        vim.validate({ t = { t, "table" } })
+        vim.validate("t", t, "table")
         local result = {}
 
         -- This is possibly a directory, so we remove every file inside this directory

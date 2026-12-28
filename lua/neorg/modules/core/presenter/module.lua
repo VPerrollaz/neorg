@@ -85,8 +85,8 @@ module.public = {
         local queries = module.required["core.queries.native"]
 
         -- Get current file and check if it's a norg one
-        local uri = vim.uri_from_bufnr(0)
-        local fname = vim.uri_to_fname(uri)
+        local uri = vim.uri.from_buf(0)
+        local fname = vim.uri.to_fname(uri)
 
         if string.sub(fname, -5, -1) ~= ".norg" then
             log.error("Not on a norg file")

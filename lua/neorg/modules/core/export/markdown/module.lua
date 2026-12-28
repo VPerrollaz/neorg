@@ -280,7 +280,7 @@ module.public = {
             end,
 
             ["link_file_text"] = function(text)
-                return vim.uri_from_fname(text .. ".md"):sub(string.len("file://") + 1)
+                return vim.uri.from_fname(text .. ".md"):sub(string.len("file://") + 1)
             end,
 
             ["link_target_url"] = function()
@@ -533,7 +533,7 @@ module.public = {
 
                 if state.is_url then
                     state.is_url = false
-                    output[#output - 1] = vim.uri_from_fname(output[#output - 1]):sub(string.len("file://") + 1)
+                    output[#output - 1] = vim.uri.from_fname(output[#output - 1]):sub(string.len("file://") + 1)
                     return output
                 end
 

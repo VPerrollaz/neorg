@@ -110,10 +110,8 @@ module.public = {
     ---@param  name string the name of the buffer contained within the split (will have neorg:// prepended to it)
     ---@param  config table a table of <option> = <value> keypairs signifying buffer-local options for the buffer contained within the split
     create_split = function(name, config)
-        vim.validate({
-            name = { name, "string" },
-            config = { config, "table", true },
-        })
+        vim.validate("name", name, "string")
+        vim.validate("config", config, "table", true)
 
         local bufname = "neorg://" .. name
 
@@ -169,11 +167,9 @@ module.public = {
     ---@param left boolean if true will spawn the vertical split on the left (default is right)
     ---@return buffer the buffer of the vertical split
     create_vsplit = function(name, config, left)
-        vim.validate({
-            name = { name, "string" },
-            config = { config, "table" },
-            left = { left, "boolean", true },
-        })
+        vim.validate("name", name, "string")
+        vim.validate("config", config, "table")
+        vim.validate("left", left, "boolean", true)
 
         left = left or false
 
@@ -292,12 +288,10 @@ module.public = {
     ---   - opts.keybinds (boolean)             if false, will not use the default keybinds
     ---   - opts.del_on_autocommands (table)    delete buffer on specified autocommands
     create_norg_buffer = function(name, split_type, config, opts)
-        vim.validate({
-            name = { name, "string" },
-            split_type = { split_type, "string" },
-            config = { config, "table", true },
-            opts = { opts, "table", true },
-        })
+        vim.validate("name", name, "string")
+        vim.validate("split_type", split_type, "string")
+        vim.validate("config", config, "table", true)
+        vim.validate("opts", opts, "table", true)
         opts = vim.tbl_deep_extend(
             "force",
             { keybinds = true, del_on_autocommands = { "BufLeave", "BufDelete", "BufUnload" } },

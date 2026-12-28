@@ -86,8 +86,8 @@ module.private = {
               return
             end
 
-            local uri = vim.uri_from_fname(workspace_path .. "/" .. inbox)
-            local buf = vim.uri_to_bufnr(uri)
+            local uri = vim.uri.from_fname(workspace_path .. "/" .. inbox)
+            local buf = vim.uri.to_buf(uri)
             local end_row, projectAtEnd = module.required["core.gtd.queries"].get_end_document_content(buf)
 
             module.required["core.gtd.queries"].create("task", task, buf, { end_row, 0 }, projectAtEnd)

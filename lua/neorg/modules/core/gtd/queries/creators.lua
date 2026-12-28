@@ -13,13 +13,11 @@ module.public = {
   ---   - opts.new_line(boolean)   if false, do not add a newline before the content
   ---   - opts.no_save(boolean)    if true, don't save the buffer
   create = function(type, node, bufnr, location, delimit, opts)
-    vim.validate({
-      type = { type, "string" },
-      node = { node, "table" },
-      bufnr = { bufnr, "number" },
-      location = { location, "table" },
-      opts = { opts, "table", true },
-    })
+    vim.validate("type", type, "string")
+    vim.validate("node", node, "table")
+    vim.validate("bufnr", bufnr, "number")
+    vim.validate("location", location, "table")
+    vim.validate("opts", opts, "table", true)
 
     if not vim.tbl_contains({ "project", "task" }, type) then
       log.error("You can only insert new project or task")
@@ -70,10 +68,8 @@ module.public = {
   ---@param bufnr number
   ---@return number
   get_end_project = function(node, bufnr)
-    vim.validate({
-      node = { node, "userdata" },
-      bufnr = { bufnr, "number" },
-    })
+    vim.validate("node", node, "userdata")
+    vim.validate("bufnr", bufnr, "number")
     local ts_utils = module.required["core.integrations.treesitter"].get_ts_utils()
     local sr, sc = vim.treesitter.get_node_range(node)
 
@@ -111,9 +107,7 @@ module.public = {
   ---@param bufnr string
   ---@return number, number, boolean
   get_end_document_content = function(bufnr)
-    vim.validate({
-      file = { bufnr, "number" },
-    })
+    vim.validate("file", bufnr, "number")
 
     local ts_utils = module.required["core.integrations.treesitter"].get_ts_utils()
 
@@ -157,19 +151,15 @@ module.private = {
   ---   - opts.delimiter (bool):  if true, insert a delimiter before the content
   ---@return userdata|nil #the newly created node. Else returns nil
   insert_content_new = function(content, bufnr, location, type, opts)
-    vim.validate({
-      content = { content, "string" },
-      bufnr = { bufnr, "number" },
-      location = { location, "table" },
-      type = {
-        type,
+    vim.validate("content", content, "string")
+    vim.validate("bufnr", bufnr, "number")
+    vim.validate("location", location, "table")
+    vim.validate("type", type,
         function(t)
           return vim.tbl_contains({ "project", "task" }, t)
         end,
-        "project|task",
-      },
-      opts = { opts, "table", true },
-    })
+        "project|task")
+    vim.validate("opts", opts, "table", true)
 
     local inserter = {}
     local prefix = type == "project" and "* " or "- [ ] "
@@ -209,18 +199,14 @@ module.private = {
   ---@param prefix string
   ---@return boolean #Whether inserting succeeded (if so, save the file)
   insert_tag = function(node, content, prefix, opts)
-    vim.validate({
-      node = { node, "table" },
-      content = {
-        content,
+    vim.validate("node", node, "table")
+    vim.validate("content", content,
         function(c)
           return vim.tbl_contains({ "string", "table", "nil" }, type(c))
         end,
-        "string|table",
-      },
-      prefix = { prefix, "string" },
-      opts = { opts, "table", true },
-    })
+        "string|table")
+    vim.validate("prefix", prefix, "string")
+    vim.validate("opts", opts, "table", true)
 
     opts = opts or {}
     local inserter = {}

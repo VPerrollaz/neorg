@@ -378,8 +378,8 @@ module.public = {
     ---@param filepath string
     get_file_bufnr = function(filepath)
         if module.public.file_exists(filepath) then
-            local uri = vim.uri_from_fname(filepath)
-            return vim.uri_to_bufnr(uri)
+            local uri = vim.uri.from_fname(filepath)
+            return vim.uri.to_buf(uri)
         end
     end,
 
@@ -438,10 +438,8 @@ module.public = {
     ---@param path string
     ---@param workspace string
     touch_file = function(path, workspace)
-        vim.validate({
-            path = { path, "string" },
-            workspace = { workspace, "string" },
-        })
+        vim.validate("path", path, "string")
+        vim.validate("workspace", workspace, "string")
 
         local ws_match = module.public.get_workspace(workspace)
 

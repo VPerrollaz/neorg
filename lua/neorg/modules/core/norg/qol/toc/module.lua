@@ -168,10 +168,8 @@ module.public = {
   ---@param display_as_links boolean
   ---@return table a table of { text, highlight_group } pairs
   generate_toc = function(toc_data, generator, display_as_links)
-    vim.validate({
-      toc_data = { toc_data, "table" },
-      generator = { generator, "function", true },
-    })
+    vim.validate("toc_data", toc_data, "table")
+    vim.validate("generator", generator, "function", true)
 
     local ts = module.required["core.integrations.treesitter"]
 

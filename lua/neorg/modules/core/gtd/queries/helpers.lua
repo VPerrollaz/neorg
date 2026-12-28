@@ -18,7 +18,7 @@ module.public = {
     -- @param text string #The text to use
     -- @return string
     date_converter = function(text)
-        vim.validate({ text = { text, "string" } })
+        vim.validate("text", text, "string")
         local values = {
             sun = 1,
             mon = 2,
@@ -152,9 +152,7 @@ module.public = {
     ---@param date string #A date formatted with YY-MM-dd format
     ---@return dateDiff
     diff_with_today = function(date)
-        vim.validate({
-            date = { date, "string" },
-        })
+        vim.validate("date", date, "string")
 
         -- Get today's date
         local now = os.date("%Y-%m-%d")
@@ -201,17 +199,13 @@ module.private = {
     ---@param content string|table
     ---@param prefix string
     insert_content = function(t, content, prefix)
-        vim.validate({
-            t = { t, "table" },
-            content = {
-                content,
+        vim.validate("t", t, "table")
+        vim.validate("content", content,
                 function(c)
                     return vim.tbl_contains({ "nil", "string", "table" }, type(c))
                 end,
-                "string|table",
-            },
-            prefix = { prefix, "string" },
-        })
+                "string|table")
+        vim.validate("prefix", prefix, "string")
 
         if not content then
             return

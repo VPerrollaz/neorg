@@ -378,7 +378,7 @@ module.public = {
 
       if expanded_link_text ~= vim.fn.expand("%:p") then
         -- We are dealing with a foreign file
-        buf_pointer = vim.uri_to_bufnr("file://" .. expanded_link_text)
+        buf_pointer = vim.uri.to_buf("file://" .. expanded_link_text)
       end
 
       if not parsed_link_information.link_type then
@@ -422,7 +422,7 @@ module.public = {
           .. destination
 
         local function open_in_external_app()
-          os_open_link(vim.uri_from_fname(vim.fn.expand(destination)))
+          os_open_link(vim.uri.from_fname(vim.fn.expand(destination)))
         end
 
         neorg.lib.match(vim.fn.fnamemodify(destination, ":e"))({
@@ -680,7 +680,7 @@ module.private = {
 
       if expanded_link_text ~= vim.fn.expand("%:p") then
         -- We are dealing with a foreign file
-        buffer = vim.uri_to_bufnr("file://" .. expanded_link_text)
+        buffer = vim.uri.to_buf("file://" .. expanded_link_text)
       end
     end
 

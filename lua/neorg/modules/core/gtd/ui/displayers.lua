@@ -13,10 +13,8 @@ module.public = {
     ---   - opts.exclude (table):   exclude all tasks that contain one of the contexts specified in the table
     --- @overload fun(tasks:table)
     display_today_tasks = function(tasks, opts)
-        vim.validate({
-            tasks = { tasks, "table" },
-            opts = { opts, "table", true },
-        })
+        vim.validate("tasks", tasks, "table")
+        vim.validate("opts", opts, "table", true)
 
         opts = opts or {}
         local name = "Today's Tasks"
@@ -121,9 +119,7 @@ module.public = {
     ---@param tasks core.gtd.queries.task
     ---@return number #Created bufnr
     display_waiting_for = function(tasks)
-        vim.validate({
-            tasks = { tasks, "table" },
-        })
+        vim.validate("tasks", tasks, "table")
 
         local name = "Waiting For Tasks"
         local res = {
@@ -165,10 +161,8 @@ module.public = {
     ---   - opts.exclude (table):   exclude all tasks that contain one of the contexts specified in the table
     ---   - opts.priority (table):  will prioritize in the display the contexts specified (order in priority contexts not guaranteed)
     display_contexts = function(tasks, opts)
-        vim.validate({
-            tasks = { tasks, "table" },
-            opts = { opts, "table", true },
-        })
+        vim.validate("tasks", tasks, "table")
+        vim.validate("opts", opts, "table", true)
 
         opts = opts or {}
         local name = "Contexts"
@@ -256,10 +250,8 @@ module.public = {
     ---@param tasks core.gtd.queries.task
     ---@param projects core.gtd.queries.project
     display_projects = function(tasks, projects)
-        vim.validate({
-            tasks = { tasks, "table" },
-            projects = { projects, "table" },
-        })
+        vim.validate("tasks", tasks, "table")
+        vim.validate("projects", projects, "table")
 
         local name = "Projects"
         local res = {
@@ -345,9 +337,7 @@ module.public = {
     ---@param tasks core.gtd.queries.task
     ---@return number #Created bufnr
     display_someday = function(tasks)
-        vim.validate({
-            tasks = { tasks, "table" },
-        })
+        vim.validate("tasks", tasks, "table")
 
         local name = "Someday Tasks"
         local res = {
@@ -551,9 +541,7 @@ module.public = {
     end,
 
     display_all_tasks = function(tasks)
-        vim.validate({
-            tasks = { tasks, "table" },
-        })
+        vim.validate("tasks", tasks, "table")
 
         local name = "All Tasks"
         local res = {

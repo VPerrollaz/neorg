@@ -47,16 +47,12 @@ module.public = {
     ---   - opts.bufnr (number):        will use this bufnr to search nodes from
     ---@return table
     get = function(type, opts)
-        vim.validate({
-            type = {
-                type,
+        vim.validate("type", type,
                 function(t)
                     return vim.tbl_contains({ "projects", "tasks" }, t)
                 end,
-                "projects|tasks",
-            },
-            opts = { opts, "table", true },
-        })
+                "projects|tasks")
+        vim.validate("opts", opts, "table", true)
 
         opts = opts or {}
         local bufnrs = {}
@@ -111,15 +107,11 @@ module.public = {
     ---@param type string #Either project|task
     ---@return table #A table of type { node, bufnr }
     get_at_cursor = function(type)
-        vim.validate({
-            type = {
-                type,
+        vim.validate("type", type,
                 function(t)
                     return vim.tbl_contains({ "project", "task" }, t)
                 end,
-                "project|task",
-            },
-        })
+                "project|task")
 
         local ts_utils = module.required["core.integrations.treesitter"].get_ts_utils()
 
@@ -165,17 +157,13 @@ module.public = {
     ---   - opts.keys (table):     a table of keys to add to the node (e.g state, waiting.for, ...)
     ---@return core.gtd.queries.project|core.gtd.queries.task
     add_metadata = function(nodes, type, opts)
-        vim.validate({
-            nodes = { nodes, "table" },
-            type = {
-                type,
+        vim.validate("nodes", nodes, "table")
+        vim.validate("type", type,
                 function(t)
                     return vim.tbl_contains({ "project", "task" }, t)
                 end,
-                "project|task",
-            },
-            opts = { opts, "table", true },
-        })
+                "project|task")
+        vim.validate("opts", opts, "table", true)
 
         local res = {}
         opts = vim.tbl_extend("force", { extract = true }, opts or {})
@@ -201,7 +189,7 @@ module.public = {
             exported.content = get_key("content", module.private.get_content, exported, type, opts)
 
             local inbox = neorg.modules.get_module_config("core.gtd.base").default_lists.inbox
-            exported.inbox = vim.uri_from_bufnr(exported.internal.bufnr):sub(-#inbox) == inbox
+            exported.inbox = vim.uri.from_buf(exported.internal.bufnr):sub(-#inbox) == inbox
 
             if type == "task" then
                 exported.project_uuid =
@@ -257,16 +245,12 @@ module.public = {
     ---@param nodes core.gtd.queries.project|core.gtd.queries.task
     ---@return table
     sort_by = function(sorter, nodes)
-        vim.validate({
-            sorter = {
-                sorter,
+        vim.validate("sorter", sorter,
                 function(s)
                     return vim.tbl_contains({ "waiting.for", "contexts", "project_uuid", "area_of_focus", "state" }, s)
                 end,
-                "waiting.for|contexts|project_uuid|area_of_focus|state",
-            },
-            tasks = { nodes, "table" },
-        })
+                "waiting.for|contexts|project_uuid|area_of_focus|state")
+        vim.validate("tasks", nodes, "table")
 
         local res = {}
 
@@ -309,24 +293,18 @@ module.public = {
             allowed_string = allowed_string .. "|" .. _tag_name
         end
 
-        vim.validate({
-            tag_name = {
-                tag_name,
+        vim.validate("tag_name", tag_name,
                 function(t)
                     return vim.tbl_contains(allowed_tag_names, t)
                 end,
-                allowed_string,
-            },
-            node = { node, "table" },
-            type = {
-                type,
+                allowed_string)
+        vim.validate("node", node, "table")
+        vim.validate("type", type,
                 function(t)
                     return vim.tbl_contains({ "project", "task" }, t)
                 end,
-                "task|project",
-            },
-            opts = { opts, "table", true },
-        })
+                "task|project")
+        vim.validate("opts", opts, "table", true)
 
         opts = opts or {}
 
@@ -408,7 +386,7 @@ module.private = {
     ---@param file string
     ---@return number
     get_bufnr_from_file = function(file)
-        vim.validate({ file = { file, "string" } })
+        vim.validate("file", file, "string")
         local configs = neorg.modules.get_module_config("core.gtd.base")
         local workspace = module.required["core.norg.dirman"].get_workspace(configs.workspace)
         local bufnr = module.required["core.norg.dirman"].get_file_bufnr(workspace .. "/" .. file)
@@ -421,17 +399,13 @@ module.private = {
     ---@param opts table #Options from add_metadata
     ---@return string
     get_content = function(node, type, opts)
-        vim.validate({
-            node = { node, "table" },
-            type = {
-                type,
+        vim.validate("node", node, "table")
+        vim.validate("type", type,
                 function(t)
                     return vim.tbl_contains({ "project", "task" }, t)
                 end,
-                "project|task",
-            },
-            opts = { opts, "table", true },
-        })
+                "project|task")
+        vim.validate("opts", opts, "table", true)
 
         opts = opts or {}
         local tree = {}
@@ -461,10 +435,8 @@ module.private = {
     ---@param opts table #Options from add_metadata
     ---@return string
     get_task_project = function(task, opts)
-        vim.validate({
-            task = { task, "table" },
-            opts = { opts, "table", true },
-        })
+        vim.validate("task", task, "table")
+        vim.validate("opts", opts, "table", true)
         opts = opts or {}
         local project_node = module.required["core.queries.native"].find_parent_node(
             { task.internal.node, task.internal.bufnr },
@@ -499,10 +471,8 @@ module.private = {
     ---@param opts table #Options from add_metadata
     ---@return string
     get_task_state = function(task, opts)
-        vim.validate({
-            task = { task, "table" },
-            opts = { opts, "table", true },
-        })
+        vim.validate("task", task, "table")
+        vim.validate("opts", opts, "table", true)
 
         opts = opts or {}
         local tree = {
@@ -536,9 +506,7 @@ module.private = {
     ---@param opts table #opts from add_metadata
     ---@return string
     get_aof = function(node, opts)
-        vim.validate({
-            node = { node, "table" },
-        })
+        vim.validate("node", node, "table")
 
         local marker_node = module.required["core.queries.native"].find_parent_node(
             { node.internal.node, node.internal.bufnr },

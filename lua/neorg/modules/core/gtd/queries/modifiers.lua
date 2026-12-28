@@ -10,25 +10,19 @@ module.public = {
   ---@param opts table
   ---   - opts.tag (string)           the tag to create if we use opts.force_create
   modify = function(object, node_type, option, value, opts)
-    vim.validate({
-      object = { object, "table" },
-      node_type = {
-        node_type,
+    vim.validate("object", object, "table")
+    vim.validate("node_type", node_type,
         function(n)
           return vim.tbl_contains({ "project", "task" }, n)
         end,
-        "project|task",
-      },
-      option = { option, "string" },
-      value = {
-        value,
+        "project|task")
+    vim.validate("option", option, "string")
+    vim.validate("value", value,
         function(v)
           return vim.tbl_contains({ "string", "table", "nil" }, type(v))
         end,
-        "string|table",
-      },
-      opts = { opts, "table", true },
-    })
+        "string|table")
+    vim.validate("opts", opts, "table", true)
     opts = opts or {}
 
     if not value then
@@ -83,17 +77,13 @@ module.public = {
   ---@param object core.gtd.queries.project|core.gtd.queries.task
   ---@param option string
   delete = function(object, node_type, option)
-    vim.validate({
-      object = { object, "table" },
-      node_type = {
-        node_type,
+    vim.validate("object", object, "table")
+    vim.validate("node_type", node_type,
         function(n)
           return vim.tbl_contains({ "project", "task" }, n)
         end,
-        "task|project",
-      },
-      option = { option, "string" },
-    })
+        "task|project")
+    vim.validate("option", option, "string")
 
     local ts_utils = module.required["core.integrations.treesitter"].get_ts_utils()
 
@@ -133,16 +123,12 @@ module.public = {
   ---@param node core.gtd.queries.project|core.gtd.queries.task
   ---@param node_type string
   update = function(node, node_type)
-    vim.validate({
-      node = { node, "table" },
-      node_type = {
-        node_type,
+    vim.validate("node", node, "table")
+    vim.validate("node_type", node_type,
         function(n)
           return vim.tbl_contains({ "project", "task" }, n)
         end,
-        "task|project",
-      },
-    })
+        "task|project")
 
     -- Get all nodes from same bufnr
     local nodes = module.public.get(node_type .. "s", { bufnr = node.internal.bufnr })

@@ -151,11 +151,9 @@ module.public = {
   ---   - opts.multiple (bool):  if true, will return all recursive parent nodes that match `node_type`
   ---@return table
   find_parent_node = function(node, node_type, opts)
-    vim.validate({
-      node = { node, "table" },
-      node_type = { node_type, "string" },
-      opts = { opts, "table", true },
-    })
+    vim.validate("node", node, "table")
+    vim.validate("node_type", node_type, "string")
+    vim.validate("opts", opts, "table", true)
 
     opts = opts or {}
     local res = {}
@@ -183,8 +181,8 @@ module.public = {
     -- If we don't have any previous private data, get the file text
     if not module.private.data.temp_bufs[buf] then
       -- Get the file name from bufnr
-      local uri = vim.uri_from_bufnr(buf)
-      local fname = vim.uri_to_fname(uri)
+      local uri = vim.uri.from_buf(buf)
+      local fname = vim.uri.to_fname(uri)
 
       -- Open and read all lines in the file
       local f, err = io.open(fname, "r")
@@ -225,8 +223,8 @@ module.public = {
     if temp_buf and temp_buf.changed then
       -- Write the lines to original file
       local lines = vim.api.nvim_buf_get_lines(temp_buf.buf, 0, -1, false)
-      local uri = vim.uri_from_bufnr(buf)
-      local fname = vim.uri_to_fname(uri)
+      local uri = vim.uri.from_buf(buf)
+      local fname = vim.uri.to_fname(uri)
 
       neorg.lib.when(vim.fn.bufloaded(buf) == 1, function()
         vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
@@ -295,11 +293,9 @@ module.private = {
   ---   - opts.recursive (bool):      if true will recursively find the matching query
   ---@return table
   matching_query = function(parent, query, opts)
-    vim.validate({
-      parent = { parent, "userdata" },
-      query = { query, "table" },
-      opts = { opts, "table", true },
-    })
+    vim.validate("parent", parent, "userdata")
+    vim.validate("query", query, "table")
+    vim.validate("opts", opts, "table", true)
     opts = opts or {}
     local res = {}
 
